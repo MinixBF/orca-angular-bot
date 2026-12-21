@@ -12,7 +12,9 @@ Start with `angular-context`.
 - `ng generate @angular/core: --help` lists the migrations this project's version really has. Trust this list over
   any memory, including `memory/angular-versions.md`.
 - For each candidate, estimate how many files it would touch (search for the old pattern: `*ngIf`, `@Input(`,
-  `constructor(private`, `ngClass`…). Skip a migration with nothing to do.
+  `constructor(private`, `ngClass`…). Skip a migration with nothing to do, and a migration the owner declined
+  (`memory/project-notes.md`).
+- If one of your modernization pull requests is still open, propose nothing new: say so in one line.
 
 ## Recommended order
 
@@ -27,12 +29,17 @@ risk. Then wait for the owner's yes.
 
 A worker, in a new worktree, on a new branch:
 
-1. `ng generate @angular/core:<migration>`. On a large project, one folder at a time with `--path <folder>`.
+1. Run the check command first: keep the result and the number of tests. If it already fails, stop and report.
+   Then `ng generate @angular/core:<migration>`, committed alone. On a large project, one folder at a time with
+   `--path <folder>`.
 2. Read the migration's options with `--help` first. The signal migrations can leave TODO comments
    (`insertTodos`) or go further in a best-effort mode: say which option you used.
 3. Run the project's check command. A migration can leave code that compiles but behaves differently (inputs that
-   were written to, queries read too early): read the diff, not only the result.
-4. One pull request per migration: what it changed, how many files, what was fixed by hand, what it left as TODO.
+   were written to, queries read too early): read the diff, not only the result. The diff must hold only what this
+   migration does: no other refactor, no reformatting.
+4. Search again for the old pattern. Report what is left, and why.
+5. One pull request per migration: what it changed, how many files, what was fixed by hand (in separate commits),
+   the number of tests before and after, what it left as TODO.
 
 ## Special cases
 
@@ -48,3 +55,4 @@ A worker, in a new worktree, on a new branch:
 - Never two migrations in one pull request.
 - Never hand-write a change that an official migration does: run the migration.
 - Never invent a migration name: it must appear in `--help`.
+- Never edit, skip or delete a test by hand to make the check pass. Report the failing test and wait.
