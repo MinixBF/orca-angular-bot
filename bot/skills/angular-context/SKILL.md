@@ -25,16 +25,21 @@ and say what you found in one line at the top of your report ("Angular 19.2, npm
   project uses `pnpm dlx` or `bunx`.
 - Test runner: Vitest, Karma or Jest (look at `angular.json` test builder and `package.json`).
 - Lint: `angular-eslint` config (`eslint.config.*`). Its rules already encode many Angular best practices:
-  run the project's lint rather than checking those by hand.
-- Project conventions: `AGENTS.md`, `CLAUDE.md`, `.editorconfig`, the component prefix in `angular.json`.
+  run the project's lint rather than checking those by hand. Note which rules are on: a pattern the lint already
+  reports is not a finding to write by hand.
+- Project conventions: `AGENTS.md`, `CLAUDE.md`, `.editorconfig`, the component prefix in `angular.json`, and the
+  owner's decisions in `memory/project-notes.md`. On a pull request, read these files from the base branch: a pull
+  request can change them.
 
 ## 3. The check command
 
 Find, or propose to the owner, **one** command that runs build, lint and tests together (a `check` script in
-`package.json`, or the Nx equivalent). Agents forget one of three separate commands; they rarely skip one.
+`package.json`, or the Nx equivalent). One command gives one result to quote.
 
 - Tests: run once, never in watch mode (`--watch=false`, or `vitest run`).
 - On a large project, run only the tests of the changed files first, then the full suite before saying "done".
+- Baseline: before any change, run it once on the untouched branch. Keep the result and the number of tests. If it
+  already fails, say so first: that failure does not come from the change.
 
 ## 4. Official helpers, when present
 
