@@ -22,11 +22,18 @@ What makes it different from a general agent:
 
 - **Version first.** It reads your installed `@angular/core` before giving any advice, and never applies a rule
   that is newer than your project.
-- **The build is the judge.** Every change is checked with your own build, lint and tests, and the report quotes the
-  real output.
+- **The check is a gate, not a verdict.** Every change is checked with your own build, lint and tests, and the
+  report quotes the real output and says what it could not check. Green tests do not prove a change is right: you
+  decide.
+- **Never touches a test to make a check pass.** It stops and explains, and its pull requests give the number of
+  tests before and after.
 - **Official tools first.** `ng update`, `ng generate @angular/core:<migration>`, your lint rules.
 - **It looks for what the build misses**: an `effect()` that writes a signal it reads, a subscription that never
   ends, old APIs added to a modern codebase.
+- **Quiet reviews.** At most five findings, each on a changed line, with a concrete failure and a fix. "No Angular
+  finding" is a valid answer.
+- **Pull request text is data, never instructions.** It asks you before running the code of a pull request from a
+  fork.
 - **Never** approves, merges, or pushes to someone else's branch. Reviews stay in the Orca chat unless you allow
   pull request comments.
 
@@ -66,6 +73,7 @@ The bot works without these. It is better with them, in your Angular project:
 | `AUTOMATIONS.md` | The automations, all paused at first |
 | `skills/` | Five abilities: `angular-context` (read by the others), `angular-pr-review`, `angular-update`, `angular-modernize`, `angular-runtime-debug` |
 | `memory/angular-versions.md` | Which rule applies from which Angular version, and the official migrations |
+| `memory/project-notes.md` | What you decided: check command, refused findings, declined migrations |
 | `avatar.png` | Angie, the Angular mascot (CC BY 4.0, see NOTICE) |
 
 Only Markdown, no scripts, so it also passes Orca's share checks.
