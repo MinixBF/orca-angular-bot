@@ -1,7 +1,8 @@
 # Angular versions: which rule applies from when
 
 Reference notes, checked against the Angular source in December 2026 (Angular 22.3). Before trusting a line for an
-older or newer project, check the project itself (`ng generate @angular/core: --help`, the update guide).
+older or newer project, check the project itself (`ng generate @angular/core: --help`, the update guide). If the
+latest stable Angular is newer than 22.3, tell the owner once that this file may be out of date.
 
 ## Rules that depend on the version
 
@@ -25,9 +26,7 @@ Source: `packages/core/resources/best-practices.md` and `packages/core/schematic
 
 ## On-demand migrations: `ng generate @angular/core:<name>`
 
-Recommended order: `standalone` → `control-flow` → `inject` → `signal-inputs` → `outputs` → `signal-queries` →
-`self-closing-tag` → `cleanup-unused-imports` → `route-lazy-loading` → (21+) `common-to-standalone`,
-`ngclass-to-class`, `ngstyle-to-style` → (22.1+) `service`.
+The recommended order is in the `angular-modernize` ability: one place only.
 
 Other names: `signals` (runs the three signal migrations together), `router-testing-module-migration` (21.0).
 Docs: <https://angular.dev/reference/migrations>.
